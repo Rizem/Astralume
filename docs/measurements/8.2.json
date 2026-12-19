@@ -1,0 +1,15 @@
+{
+  "draws": {
+    "steps": 120,
+    "interrupted": 108,
+    "dockFrames": 170,
+    "lowerFrames": 62,
+    "logos": 1020,
+    "missing": 0,
+    "fallback": 0
+  },
+  "frames": 336,
+  "janky": 2,
+  "pss_mb": 83,
+  "complete": true
+}

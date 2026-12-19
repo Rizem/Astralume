@@ -1,0 +1,12 @@
+<resources>
+    <string name="vpn_down">VPN отключён</string>
+    <string name="vpn_connecting">VPN подключается…</string>
+    <string name="vpn_connected">VPN подключён</string>
+    <string name="vpn_helper_name">Astralume · AmneziaVPN</string>
+    <string name="vpn_helper_description">По нажатию на VPN Astralume использует кнопку из уведомления AmneziaVPN. Если она недоступна, Astralume ненадолго оставляет на экране домашнюю панель и нажимает кнопку в AmneziaVPN один раз. Служба не перехватывает кнопки пульта.</string>
+    <string name="vpn_setup">Для подключения к выбранной локации одним нажатием включи «Astralume · AmneziaVPN» в специальных возможностях. Android предоставит доступ к содержимому окон. Удержание OK открывает Amnezia вручную.</string>
+    <string name="vpn_accessibility">Спецвозможности</string>
+    <string name="vpn_manual">Открыть Amnezia</string>
+    <string name="vpn_timeout">Подключение VPN не подтверждено</string>
+    <string name="vpn_fallback">Выбери действие вручную в AmneziaVPN.</string>
+</resources>

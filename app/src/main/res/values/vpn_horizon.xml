@@ -1,0 +1,12 @@
+<resources>
+    <string name="vpn_down">VPN disconnected</string>
+    <string name="vpn_connecting">VPN connecting…</string>
+    <string name="vpn_connected">VPN connected</string>
+    <string name="vpn_helper_name">Astralume · AmneziaVPN</string>
+    <string name="vpn_helper_description">When you press VPN, Astralume uses the action in the AmneziaVPN notification if available. Otherwise it briefly keeps Home visible while pressing the matching button in AmneziaVPN once. No key interception.</string>
+    <string name="vpn_setup">Enable Astralume · AmneziaVPN in Accessibility to connect to the selected location with one press. Android grants access to window content. Hold OK to open Amnezia manually.</string>
+    <string name="vpn_accessibility">Accessibility</string>
+    <string name="vpn_manual">Open Amnezia</string>
+    <string name="vpn_timeout">VPN connection not confirmed</string>
+    <string name="vpn_fallback">Choose the action in AmneziaVPN.</string>
+</resources>
