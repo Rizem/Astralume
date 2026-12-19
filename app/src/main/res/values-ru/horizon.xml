@@ -1,9 +1,0 @@
-<resources>
-    <string name="quick_sound">Звук</string>
-    <string name="quick_bluetooth">Bluetooth</string>
-    <string name="fjord">Фьорд</string>
-    <string name="forest">Туман в лесу</string>
-    <string name="horizon_style">Оформление</string>
-    <string name="horizon_more">Другие обои</string>
-    <string name="android_settings_label">Настройки Android</string>
-</resources>
