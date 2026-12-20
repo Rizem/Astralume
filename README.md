@@ -8,6 +8,10 @@
 
 **Android 8.0+** · Интерфейс на русском · Версия 8.2
 
+[**Попробовать Astralume в браузере →**](https://rizem.github.io/Astralume/)
+
+Выберите одну из шести тем, сравните плитки с LumeGlass и без него или откройте [«Горизонт OLED»](https://rizem.github.io/Astralume/#v1-10121100). В демо можно управлять пультом, примерить свои обои и сохранить ссылку на оформление. Личные фото в ссылку не попадают.
+
 [**Скачать APK для ТВ · 2,24 МБ**](https://github.com/Rizem/Astralume/releases/download/v8.2.0/Astralume-TV-8.2.apk)  
 [**Скачать ZIP для Windows · 2,01 МБ**](https://github.com/Rizem/Astralume/releases/download/v8.2.0/Astralume-Windows-8.2.zip)  
 [Все файлы и контрольные суммы](https://github.com/Rizem/Astralume/releases/tag/v8.2.0)
