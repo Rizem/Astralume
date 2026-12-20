@@ -69,7 +69,7 @@ h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.04em;word-s
  letter-spacing:-.039em;word-spacing:.05em;white-space:nowrap;color:#fbfcff;margin-left:-.055em
 }
 .copy h1 em{
- font-style:normal;font-weight:660;font-size:1.59em;line-height:1.08;
+ font-style:normal;font-weight:660;font-size:1.59em;line-height:.965;
  letter-spacing:-.04em;word-spacing:.054em;color:#a8c9ff
 }
 @supports (background-clip:text){
@@ -106,7 +106,10 @@ body:not(.expanded) .tv{padding:.64%;border-radius:7px;background:linear-gradien
 body:not(.expanded) #screen{border-radius:3px}
 .foot{background:linear-gradient(120deg,#141921 18%,#7b8190 38%,#b9c0d3 51%,#3f4149 66%,#090b13);clip-path:polygon(68% 0,100% 0,34% 100%,0 100%)}
 body:not(.expanded) .pilot button{border:1px solid #8d9dbc;border-radius:99px;width:2.5em;height:2.5em;background:#050b1cde;display:flex;align-items:center}
-body:not(.expanded) .pilot #full{font-size:1em}
+body:not(.expanded) .pilot :is(#full,#remoteToggle){
+ font-size:1em;border:1px solid #50628a;background:#060c21e8
+}
+body:not(.expanded) .pilot :is(#full,#remoteToggle):hover{background:#192d55;border-color:#d6e8ff}
 body:not(.expanded) .pilot #remoteToggle{width:auto;padding:.3em 1em;border-color:#5d6c8a}
 body:not(.expanded) .pilot button:hover,body:not(.expanded) .pilot #remoteToggle[aria-pressed=true]{background:#192d55;border-color:#d6e8ff}
 #styleTitle{font:550 clamp(22px,1.7vw,33px)/1.2 Onest,sans-serif;letter-spacing:-.025em}
@@ -121,7 +124,7 @@ body:not(.expanded) .pilot button:hover,body:not(.expanded) .pilot #remoteToggle
  .git span{display:flex}
  .hero{grid-template-columns:43.2% 56.8%;padding-top:calc(5.22 * var(--unit))}
  .copy{padding-top:calc(2.85 * var(--unit))}
- .copy p{max-width:90%;font-size:clamp(14px,1.438vw,27.3px);margin:1.22em 0 1.38em}
+ .copy p{max-width:90%;font-size:clamp(14px,1.438vw,27.3px);margin:1.04em 0 1.23em}
  .cta{font-size:clamp(14px,1.19vw,22.6px)}
  .cta .primary{min-width:10.58em}
  .sky,.aura,#stars{height:calc(62.55 * var(--unit))}
@@ -141,7 +144,7 @@ body:not(.expanded) .pilot button:hover,body:not(.expanded) .pilot #remoteToggle
  .sky,.aura,#stars{height:calc(64vw + 24px)}
  .tools{font-size:12px;gap:1em}
  body:not(.expanded) .pilot{margin-top:5.5%;gap:1em}
- body:not(.expanded) .pilot #remoteToggle{padding:.3em .6em}
+ body:not(.expanded) .pilot #remoteToggle{padding:0;width:2.5em}
  #remoteToggle span{display:none}
 }
 @media(max-width:780px){
@@ -163,13 +166,14 @@ body:not(.expanded) .pilot button:hover,body:not(.expanded) .pilot #remoteToggle
  .copy{padding:24px 0 29px}
  .cta>*{font-size:clamp(13px,3.65vw,16px)}
  .cta .primary,.cta .outline{padding:.72em 1.08em;min-width:auto}
- .sky,.aura,#stars{top:104px;height:calc(290px + 32vw)}
+ .sky,.aura,#stars{top:104px;height:calc(321px + 32vw)}
  body:not(.expanded) .pilot #remoteToggle{padding:0;font-size:1em;width:2.5em}
 }
 @media(max-width:350px){
  .cta{gap:.5em}
  .cta .primary,.cta .outline{padding:.68em .83em}
  body:not(.expanded) .pilot{font-size:11.5px;gap:.55em}
+ .copy p{max-width:100%;text-wrap:pretty}
 }
 
 @media(max-width:350px){
