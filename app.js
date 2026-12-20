@@ -93,7 +93,7 @@ $('file').onchange=async e=>{
 function activity(){document.body.classList.add('active');clearTimeout(quiet);quiet=setTimeout(()=>document.body.classList.remove('active'),2600)}
 function expand(){if(remote)showRemote(false);
  const state=document.body.classList.toggle('expanded');$('full').title=state?'Выйти из полноэкранного режима':'На весь экран';$('full').setAttribute('aria-label',$('full').title);$('full').innerHTML=icon(state?'exit':'full');
- for(const el of all('header,.copy,#stylePanel,footer,#results'))el.inert=state;
+ for(const el of all('header,.copy,#stylePanel,footer,#results,#features,#benefits,#setup'))el.inert=state;
  $('screen').setAttribute('aria-label',state?'Стрелки влево и вправо переключают плитки, вверх и вниз меняют фон, Esc для выхода':'Демо Astralume');
  if(state){activity();note('↑ ↓ Фон　 ·　 ← → Выбор　 ·　 Esc Выход',$('pop'));$('screen').focus({preventScroll:true})}else $('full').focus({preventScroll:true});
 }
@@ -248,5 +248,55 @@ function remoteKey(k){
 $('remoteToggle').onclick=()=>showRemote(!remote);$('hideRemote').onclick=()=>showRemote(false);
 all('[data-key]').forEach(button=>button.onclick=()=>remoteKey(button.dataset.key));
 window.addEventListener('hashchange',()=>{const prev=s.own;if(restore()){for(const url of prev)if(url)URL.revokeObjectURL(url);showRemote(false);mode(s.mode)}});
+
+// Switch the guide and its download together.
+const usbSteps=all('#steps li').map(li=>li.textContent);
+const pcSteps=['Скачайте ZIP и распакуйте архив на Windows 10 или 11.','Подключите ПК и ТВ к одной сети. Включите на ТВ отладку по сети.','Запустите Install.cmd, введите IP телевизора и подтвердите запрос на ТВ. После установки отключите отладку.'];
+function installation(pc){
+ pressed($('pcInstall'),pc);pressed($('usbInstall'),!pc);
+ $('steps').replaceChildren(...(pc?pcSteps:usbSteps).map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+ $('direct').href=document.querySelectorAll('#install .pkg')[Number(pc)].href;
+ $('direct').querySelector('span').textContent=pc?'Скачать ZIP · 2,01 МБ':'Скачать APK · 2,24 МБ';
+}
+$('usbInstall').onclick=()=>installation(false);$('pcInstall').onclick=()=>installation(true);
+const panels=all('.explore details');
+for(const panel of panels)panel.ontoggle=()=>{
+ if(!panel.open)return;
+ panels.forEach(other=>{if(other!==panel)other.open=false});
+ $('shot').src='./screens/'+panel.dataset.shot+'.jpg';
+ $('shot').alt=panel.querySelector('summary').textContent;
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('shot').animate([{opacity:.2},{opacity:1}],{duration:340});
+};
+
+// A timed showcase, independent of the Android benchmark.
+let tourState=null;
+const tourMs=9810;
+function endTour(){
+ if(!tourState)return;
+ const prior=tourState;tourState=null;
+ prior.jobs.forEach(clearTimeout);
+ s=prior.settings;compare=prior.compare;document.body.classList.remove('touring');
+ $('tour').innerHTML=icon('play')+'Тур за 9,81 с';pressed($('tour'),false);mode(s.mode);
+}
+function startTour(){
+ if(tourState){endTour();return}
+ if(remote)showRemote(false);stop();
+ const stages=[[0,0,2,true],[0,1,4,false],[0,2,1,true],[0,3,3,true],[0,4,0,false],[0,5,2,true],[1,0],[1,1],[1,2],[1,3]];
+ tourState={settings:s,compare,jobs:[]};compare=false;
+ s={...defaults,own:[null,null]};
+ function frame([view,index,app,glass]){
+  if(view)s.scene=index;else{s.theme=index;s.app=app;s.glass=glass}
+  mode(view);$('guide').textContent=tags()[index];
+ }
+ pressed($('tour'),true);$('tour').innerHTML=icon('pause')+'Завершить тур';
+ document.body.classList.add('touring');
+ frame(stages[0]);$('stage').scrollIntoView({block:'center',behavior:'instant'});
+ for(let i=1;i<stages.length;i++)tourState.jobs.push(setTimeout(()=>frame(stages[i]),tourMs*i/stages.length));
+ tourState.jobs.push(setTimeout(endTour,tourMs));
+}
+$('tour').onclick=startTour;
+document.addEventListener('pointerdown',e=>{if(tourState&&!e.target.closest('#tour'))endTour()},true);
+document.addEventListener('keydown',e=>{if(tourState&&e.target!==$('tour'))endTour();else if(e.key==='Escape')endTour()},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)endTour()});
 restore();sky();mode(s.mode);setInterval(updateClock,10000);
 
