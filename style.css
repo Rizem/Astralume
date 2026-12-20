@@ -81,9 +81,8 @@ h1,h2,h3{font-family:var(--display);font-weight:600;letter-spacing:-.04em;word-s
 @media(forced-colors:active){.copy h1 em{color:CanvasText}}
 .sky{
  background:
-  linear-gradient(180deg,transparent 63%,#030612da 82%,var(--ink)),
-  radial-gradient(ellipse 48% 48% at 74% 38%,#1c35925c,transparent),
-  url("./assets/ribbon.webp") center/100% 100% no-repeat
+  linear-gradient(90deg,#01061145 0%,#02081599 26%,transparent 45%),
+  var(--space) left center/124% 100% no-repeat
 }
 .aura{opacity:.22;background:radial-gradient(ellipse 42% 43% at 71% 44%,var(--accent),transparent)}
 .stage:before{opacity:.16}
@@ -127,7 +126,9 @@ body:not(.expanded) .pilot button:hover,body:not(.expanded) .pilot #remoteToggle
  .copy p{max-width:90%;font-size:clamp(14px,1.438vw,27.3px);margin:1.04em 0 1.23em}
  .cta{font-size:clamp(14px,1.19vw,22.6px)}
  .cta .primary{min-width:10.58em}
- .sky,.aura,#stars{height:calc(62.55 * var(--unit))}
+ .sky,.aura,#stars{height:calc(49 * var(--unit))}
+ /* Align the planet with the horizon in Astra, including the minimum header height. */
+ .sky{top:calc(clamp(66px,6.125vw,116px) - 9.5 * var(--unit))}
  body:not(.expanded) .pilot{height:2.5em;margin-top:4.75%;font-size:clamp(13px,1.06vw,20px);gap:1.95em}
  #stylePanel{margin-top:calc(2.02 * var(--unit))}
  .panelhead{margin:0 0 calc(1.65 * var(--unit))}
@@ -141,7 +142,6 @@ body:not(.expanded) .pilot button:hover,body:not(.expanded) .pilot #remoteToggle
  .cta .primary,.cta .outline{padding-inline:.94em;min-width:auto}
  .copy{padding-top:1.8vw}
  .copy p{max-width:91%;margin:1em 0 1.24em;font-size:clamp(13.5px,1.54vw,16px)}
- .sky,.aura,#stars{height:calc(64vw + 24px)}
  .tools{font-size:12px;gap:1em}
  body:not(.expanded) .pilot{margin-top:5.5%;gap:1em}
  body:not(.expanded) .pilot #remoteToggle{padding:0;width:2.5em}
@@ -150,8 +150,8 @@ body:not(.expanded) .pilot button:hover,body:not(.expanded) .pilot #remoteToggle
 @media(max-width:780px){
  .copy h1{font-size:clamp(40px,8.6vw,59px);margin-left:0}
  .copy{padding:26px 0 31px}
- .sky,.aura,#stars{top:114px;height:calc(282px + 38vw);mask-image:linear-gradient(transparent,#000 22%,#000 87%,transparent)}
- .sky{background-size:100% 100%,100% 100%,148% 100%;background-position:35% 50%}
+ .sky,.aura,#stars{top:163px;height:calc(265px + 59vw);mask-image:linear-gradient(transparent,#000 22%,#000 87%,transparent)}
+ .sky{background:linear-gradient(#02061170,transparent 55%),var(--space) 64% center/146% 100% no-repeat}
  .aura{background:radial-gradient(ellipse 75% 42% at 55% 95%,var(--accent),transparent)}
  .shell.using-remote .sky,.shell.using-remote .aura{top:0}
  .cta{gap:.86em}
@@ -166,7 +166,7 @@ body:not(.expanded) .pilot button:hover,body:not(.expanded) .pilot #remoteToggle
  .copy{padding:24px 0 29px}
  .cta>*{font-size:clamp(13px,3.65vw,16px)}
  .cta .primary,.cta .outline{padding:.72em 1.08em;min-width:auto}
- .sky,.aura,#stars{top:104px;height:calc(321px + 32vw)}
+ .sky,.aura,#stars{top:199px;height:calc(255px + 60vw)}
  body:not(.expanded) .pilot #remoteToggle{padding:0;font-size:1em;width:2.5em}
 }
 @media(max-width:350px){
