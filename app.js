@@ -257,6 +257,15 @@ $('usbInstall').onclick=()=>installation(false);$('pcInstall').onclick=()=>insta
 // These previews are independent of the visitor's simulator settings.
 const chapters=all('.chapter'), chapterButtons=all('.chapters button'), skies=all('.nights button');
 let chapter=0;
+// Warm the other scenes when the gallery approaches the viewport.
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(entries=>{
+  if(!entries.some(entry=>entry.isIntersecting))return;
+  observer.disconnect();
+  all('.art').forEach(img=>img.loading='eager');
+ },{rootMargin:'300px'});
+ observer.observe($('benefits'));
+}
 function selectChapter(index){
  chapter=(index+chapters.length)%chapters.length;
  $('benefits').dataset.scene=chapter;
@@ -335,4 +344,3 @@ document.addEventListener('pointerdown',e=>{if(tourState&&!e.target.closest('#to
 document.addEventListener('keydown',e=>{if(tourState&&e.target!==$('tour'))endTour();else if(e.key==='Escape')endTour()},true);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)endTour()});
 restore();sky();mode(s.mode);setInterval(updateClock,10000);
-
