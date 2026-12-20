@@ -1,7 +1,7 @@
 'use strict';
 const $=id=>document.getElementById(id), all=selector=>[...document.querySelectorAll(selector)];
 const media=new Proxy({}, {get:(_,name)=>'./assets/'+name+'.webp'});
-const icons={save:'M12 16V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2',compare:'M12 2v20M9 5H3v14h6m6-14h6v14h-6',back:'M9 4l-6 6 6 6M4 10h10a5 5 0 0 1 0 10h-3',house:'M3 11l9-8 9 8v10h-6v-7H9v7H3z',remote:'M9 2h6q2 0 2 2v16q0 2-2 2H9q-2 0-2-2V4q0-2 2-2M10 8a2 2 0 1 0 4 0 2 2 0 1 0-4 0M11 14h2m-2 3h2',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',get:'M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4',full:'M9 4H4v5m0 6v5h5m6 0h5v-5m0-6V4h-5',exit:'M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4',play:'M6 3l14 9-14 9z',pause:'M8 4v16m8-16v16',close:'M5 5l14 14M5 19L19 5',arrow:'M6 18L18 6M7 6h11v11',sliders:'M3 6h6m4 0h8M3 18h10m4 0h4M9 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0',photo:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M3 16l5-5 4 4 3-3 6 6M14 8a1 1 0 1 0 2 0 1 1 0 1 0-2 0',reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7'};
+const icons={star:'M12 2l3 6.4 7 1-5.1 5 1.2 7L12 18l-6.1 3.4 1.2-7L2 9.4l7-1z',layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',shield:'M12 2q4 3 9 3v6q0 7-9 11-9-4-9-11V5q5 0 9-3M8 12l3 3 5-6',west:'M21 12H3m8-8-8 8 8 8',east:'M3 12h18m-8-8 8 8-8 8',usb:'M8 8V2h8v6M6 8h12v10a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4zM11 5v.3m2-.3v.3',pc:'M3 4h18v13H3zM8 21h8m-4-4v4',save:'M12 16V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2',compare:'M12 2v20M9 5H3v14h6m6-14h6v14h-6',back:'M9 4l-6 6 6 6M4 10h10a5 5 0 0 1 0 10h-3',house:'M3 11l9-8 9 8v10h-6v-7H9v7H3z',remote:'M9 2h6q2 0 2 2v16q0 2-2 2H9q-2 0-2-2V4q0-2 2-2M10 8a2 2 0 1 0 4 0 2 2 0 1 0-4 0M11 14h2m-2 3h2',left:'M15 5l-7 7 7 7',right:'M9 5l7 7-7 7',get:'M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4',full:'M9 4H4v5m0 6v5h5m6 0h5v-5m0-6V4h-5',exit:'M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4',play:'M6 3l14 9-14 9z',pause:'M8 4v16m8-16v16',close:'M5 5l14 14M5 19L19 5',arrow:'M6 18L18 6M7 6h11v11',sliders:'M3 6h6m4 0h8M3 18h10m4 0h4M9 6a2 2 0 1 0 4 0 2 2 0 1 0-4 0M13 18a2 2 0 1 0 4 0 2 2 0 1 0-4 0',photo:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M3 16l5-5 4 4 3-3 6 6M14 8a1 1 0 1 0 2 0 1 1 0 1 0-2 0',reset:'M3 11a9 9 0 1 1 2 7M3 4v7h7'};
 const icon=n=>'<i><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[n]+'"/></svg></i>';
 all('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon));
 const root=document.documentElement, bg=n=>'url("'+media[n]+'")', set=(k,v)=>root.style.setProperty(k,v);
@@ -13,7 +13,7 @@ let s={...defaults,own:[null,null]}, timer, quiet, touch, picture, suppress=fals
 const tags=()=>s.mode?scenes:themes,current=()=>s.mode?s.scene:s.theme, key=i=>s.mode?'idle'+i:'wall'+((i+5)%6);
 const pressed=(el,state)=>el.setAttribute('aria-pressed',String(state)),checked=(el,state)=>el.setAttribute('aria-checked',String(state));
 function note(t,el=$('notice')){el.textContent=t;el.classList.add('show');clearTimeout(el.t);el.t=setTimeout(()=>el.classList.remove('show'),2600)}
-function show(id){stop();if(document.body.classList.contains('expanded'))expand();all('#modal section').forEach(el=>el.hidden=el.id!==id);$('modal').showModal()}
+function show(id){stop();if(document.body.classList.contains('expanded'))expand();all('#modal section').forEach(el=>el.hidden=el.id!==id);$('modal').showModal();$('modal').scrollTop=0}
 $('modal').onclick=e=>{if(e.target===$('modal')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}};
 $('done').onclick=$('close').onclick=()=>$('modal').close();
 all('.download').forEach(b=>b.onclick=()=>show('install'));$('about').onclick=()=>show('info');
@@ -29,6 +29,8 @@ function updateClock(){
  const now=new Date(), d=now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
  document.querySelector('time').textContent=now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
  $('date').textContent=d[0].toUpperCase()+d.slice(1);
+ $('nightTime').textContent=document.querySelector('time').textContent;
+ $('nightDate').textContent=$('date').textContent;
  if(s.mode)$('clockface').style.transform='translate('+((now.getMinutes()%5-2)*.2)+'%, '+((now.getMinutes()%3-1)*.4)+'%)';else $('clockface').style.transform='';
 }
 const positions=names.map((name,i)=>{
@@ -93,7 +95,7 @@ $('file').onchange=async e=>{
 function activity(){document.body.classList.add('active');clearTimeout(quiet);quiet=setTimeout(()=>document.body.classList.remove('active'),2600)}
 function expand(){if(remote)showRemote(false);
  const state=document.body.classList.toggle('expanded');$('full').title=state?'Выйти из полноэкранного режима':'На весь экран';$('full').setAttribute('aria-label',$('full').title);$('full').innerHTML=icon(state?'exit':'full');
- for(const el of all('header,.copy,#stylePanel,footer,#results,#features,#benefits,#setup'))el.inert=state;
+ for(const el of all('header,.copy,#stylePanel,footer,#rest,#benefits,#setup'))el.inert=state;
  $('screen').setAttribute('aria-label',state?'Стрелки влево и вправо переключают плитки, вверх и вниз меняют фон, Esc для выхода':'Демо Astralume');
  if(state){activity();note('↑ ↓ Фон　 ·　 ← → Выбор　 ·　 Esc Выход',$('pop'));$('screen').focus({preventScroll:true})}else $('full').focus({preventScroll:true});
 }
@@ -102,6 +104,7 @@ $('screen').onpointerdown=e=>{if(compare||menu)return;touch=[e.clientX,e.clientY
 $('screen').onpointerup=e=>{if(!touch)return;let dx=e.clientX-touch[0],dy=e.clientY-touch[1];touch=null;if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy)){suppress=true;step(dx<0?1:-1);setTimeout(()=>suppress=false,450)}};
 document.addEventListener('keydown',e=>{
  if($('modal').open||e.ctrlKey||e.metaKey||e.altKey||['SELECT','INPUT'].includes(e.target.tagName)&&e.key!=='Escape')return;
+ if(e.target.closest('.wide,footer'))return arrowNavigation(e);
  if(remote){
  const k={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Enter:'ok',Escape:'back',Backspace:'back'}[e.key];
  if(k&&!(k==='ok'&&e.target.tagName==='BUTTON'&&!e.target.closest('#remote')&&!e.target.closest('#dock')&&e.target.id!=='remoteToggle')){e.preventDefault();remoteKey(k);return}
@@ -145,14 +148,6 @@ $('share').onclick=()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',memo],{type:'text/plain;charset=utf-8'}));a.download='Astralume-'+styleCode()+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
  };show('save');
 };
-function graph(memory){
- pressed($('jank'),!memory);pressed($('mem'),memory);
- $('gain').textContent=memory?'На 10 МиБ меньше после серии':'2 кадра с задержкой из 336 в версии 8.2';
- $('stat81').textContent=memory?'93 МиБ':'4,51%';$('stat82').textContent=memory?'83 МиБ':'0,60%';
- $('v81').style.width=memory?'93%':'90.2%';$('v82').style.width=memory?'83%':'12%';
-}
-$('jank').onclick=()=>graph(false);$('mem').onclick=()=>graph(true);graph(false);
-
 let compare=false,remote=false,row=1,col=2,menu='',cursor=0;
 function split(){
  const value=$('range').value+'%';
@@ -259,14 +254,55 @@ function installation(pc){
  $('direct').querySelector('span').textContent=pc?'Скачать ZIP · 2,01 МБ':'Скачать APK · 2,24 МБ';
 }
 $('usbInstall').onclick=()=>installation(false);$('pcInstall').onclick=()=>installation(true);
-const panels=all('.explore details');
-for(const panel of panels)panel.ontoggle=()=>{
- if(!panel.open)return;
- panels.forEach(other=>{if(other!==panel)other.open=false});
- $('shot').src='./screens/'+panel.dataset.shot+'.jpg';
- $('shot').alt=panel.querySelector('summary').textContent;
- if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('shot').animate([{opacity:.2},{opacity:1}],{duration:340});
+// These previews are independent of the visitor's simulator settings.
+const chapters=all('.chapter'), chapterButtons=all('.chapters button'), skies=all('.nights button');
+let chapter=0;
+function selectChapter(index){
+ chapter=(index+chapters.length)%chapters.length;
+ $('benefits').dataset.scene=chapter;
+ chapters.forEach((el,i)=>{el.hidden=i!==chapter;pressed(chapterButtons[i],i===chapter)});
+ $('chapterStatus').textContent=chapterButtons[chapter].textContent;
+}
+chapterButtons.forEach((b,i)=>b.onclick=()=>selectChapter(i));
+$('chapterPrev').onclick=()=>selectChapter(chapter-1);
+$('chapterNext').onclick=()=>selectChapter(chapter+1);
+function selectSky(i){
+ skies.forEach((b,n)=>pressed(b,n===i));
+ $('rest').style.setProperty('--night',bg('idle'+i));
+}
+skies.forEach((b,i)=>b.onclick=()=>selectSky(i));
+function arrowNavigation(event){
+ if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+ event.preventDefault();
+ const delta=event.key==='ArrowLeft'?-1:1;
+ if(event.target.closest('#benefits')){
+  selectChapter(chapter+delta);
+  if(!event.target.closest('.arrows'))chapterButtons[chapter].focus({preventScroll:true});
+ }else if(event.target.closest('.nights')){
+  const idx=(skies.indexOf(event.target)+delta+skies.length)%skies.length;
+  selectSky(idx);skies[idx].focus({preventScroll:true});
+ }else if(event.target.closest('.platforms')){
+  const btn=event.target.id==='usbInstall'?$('pcInstall'):$('usbInstall');
+  btn.click();btn.focus({preventScroll:true});
+ }
+}
+let swipeStart=null;
+$('features').onpointerdown=e=>{if(e.isPrimary&&!e.target.closest('button'))swipeStart=[e.clientX,e.clientY]};
+$('features').onpointercancel=()=>swipeStart=null;
+$('features').onpointerup=e=>{
+ if(!swipeStart||!e.isPrimary)return;
+ const dx=e.clientX-swipeStart[0],dy=e.clientY-swipeStart[1];swipeStart=null;
+ if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4)selectChapter(chapter+(dx<0?1:-1));
 };
+function screenshot(name,title,caption){
+ $('shotTitle').textContent=title;
+ $('shot').src='./screens/'+name+'.jpg';$('shot').alt=title;
+ $('shotCopy').replaceChildren(caption);
+ show('galleryView');
+}
+all('.peek').forEach(b=>b.onclick=()=>screenshot(b.dataset.shot,b.textContent.trim(),b.nextElementSibling.content.cloneNode(true)));
+$('oledInfo').onclick=()=>screenshot('oled','Горизонт OLED','Часы и фон немного смещаются каждую минуту. Заставка работает внутри Astralume. Оставьте включённой штатную защиту панели. На физическом OLED-телевизоре этот режим пока не проверяли.');
+$('results').onclick=()=>show('info');
 
 // A timed showcase, independent of the Android benchmark.
 let tourState=null;

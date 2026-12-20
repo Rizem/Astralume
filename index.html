@@ -6,8 +6,10 @@
 <link rel="icon" href="./assets/astralume.svg">
 <link rel="preload" as="image" href="./assets/space.webp">
 <link rel="preload" as="image" href="./assets/ui1.webp">
-<link rel="stylesheet" href="./style.css?v=82b">
-<script src="./app.js?v=82b" defer></script></head>
+<link rel="preload" href="./fonts/Manrope.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./fonts/Onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css?v=82r">
+<script src="./app.js?v=82r" defer></script></head>
 <body>
 <noscript>Для демонстрации включите JavaScript. <a href="https://github.com/Rizem/Astralume/releases/tag/v8.2.0">Скачать Astralume TV</a></noscript>
 <div class="shell">
@@ -64,52 +66,75 @@
 <div class="strip" id="strip"></div>
 <div class="tools"><button id="tour" aria-pressed="false"><i data-icon="play"></i>Тур за 9,81 с</button><button id="photo"><i data-icon="photo"></i>Свои обои</button><button id="loop" aria-pressed="false"><i data-icon="play"></i>Автопоказ</button><button id="share"><i data-icon="save"></i>Сохранить оформление</button><button id="reset"><i data-icon="reset"></i>Сбросить</button></div>
 </section>
-<section id="benefits" class="benefits">
-<h2>Лёгкая оболочка. <em>Плавная навигация.</em></h2>
-<div class="numbers">
-<div><strong>2,24 <small>МБ</small></strong><p>Весит APK для Android 8.0 и новее. Для установки с флешки компьютер не нужен.</p></div>
-<div><strong>7,6<small>×</small></strong><p>Во столько раз снизилась доля кадров с задержкой при переходе с Astralume 8.1 на 8.2.</p></div>
-<div><strong>−10 <small>МиБ</small></strong><p>Столько памяти процесса удалось сэкономить в 8.2 после той же серии переключений.</p></div>
-</div></section>
-<section class="bench" id="results">
-<div><h2>Astralume 8.1 и 8.2</h2>
-<p>120 быстрых переключений на Сбер ТВ SDX-50U4123B, 50″, StarOS, Android 9. Замеры сделаны после загрузки плиток.</p>
-<div class="metrics"><button id="jank" aria-pressed="true">Задержки кадров</button><button id="mem" aria-pressed="false">Память</button></div></div>
-<div class="plot" aria-live="polite">
-<div id="gain"></div>
-<div class="row"><span>8.1</span><div class="track"><div id="v81"></div></div><strong id="stat81"></strong></div>
-<div class="row"><span>8.2</span><div class="track"><div id="v82"></div></div><strong id="stat82"></strong></div>
-<p>По одному прогону на версию. Память измерена по PSS. <a href="https://github.com/Rizem/Astralume/blob/main/docs/PERFORMANCE.md" target="_blank" rel="noopener">Методика ↗</a></p></div>
-</section>
-<section class="explore" id="features">
-<div class="featureCopy"><h2>Всё под рукой <em>на одном экране</em></h2>
-<details open data-shot="home"><summary>Избранное и управление с пульта</summary>
-<p>Закрепите до пяти приложений. Удерживайте ОК, чтобы изменить их порядок. Остальные приложения открываются через последнюю плитку.</p>
-<p>Звук, источник сигнала, таймер сна, Wi-Fi и погода видны на главном экране. Режим «Кино» приглушает свет перед просмотром.</p></details>
-<details data-shot="home-no-glass"><summary>Подсветка и три профиля качества</summary>
-<p>LumeLine показывает выбранную плитку и уровень громкости. Подсветка обоев следует за цветом приложения даже без LumeGlass.</p>
-<p>Full добавляет световые эффекты, Balanced сохраняет основные, а Lite отключает стекло и анимацию фона. Текстуры используются повторно. Маска свечения занимает на 75% меньше памяти, чем раньше.</p></details>
-<details data-shot="gallery"><summary>Шесть тем и свои фотографии</summary>
-<p>Выберите Astra, Atmosphere, Monolith, Dawn, Night или Light. Освещение можно настроить по времени суток.</p>
-<p>Добавьте до 12 фото JPG, PNG или WebP с флешки или компьютера. Для главного экрана и заставки можно выбрать разные изображения. На ТВ сохраняются копии 1280 × 720.</p></details>
-<details data-shot="oled"><summary>Четыре заставки и режим OLED</summary>
-<p>В режиме «Интерьер» доступны «Горизонт», «Горизонт OLED», «Орбита» и «Затмение». На тёмной сцене OLED часы и фон немного смещаются каждую минуту.</p>
-<p>Сцена работает внутри Astralume. Оставьте включённой штатную защиту панели. Проверки на физическом OLED-телевизоре пока не было.</p></details>
-<details data-shot="vpn"><summary>AmneziaVPN с главного экрана</summary>
-<p>Установите и настройте AmneziaVPN отдельно. Удержание ОК открывает клиент для выбора локации. Чтобы подключаться одним нажатием, включите службу Astralume в специальных возможностях.</p>
-<a href="https://github.com/Rizem/Astralume/blob/main/docs/GUIDE.md#vpn" target="_blank" rel="noopener">Настроить AmneziaVPN ↗</a></details>
+<section id="benefits" class="wide showcase" data-scene="0" aria-label="Возможности Astralume" aria-roledescription="Карусель">
+<div id="features">
+<article class="chapter" id="chapter0" aria-labelledby="name0">
+<img class="art" src="./art/favorites.webp" loading="lazy" alt="">
+<div class="story">
+<div class="counter" aria-hidden="true"><strong>01</strong> / 04</div>
+<h2 id="name0">Всё своё<br><span>под рукой.</span></h2>
+<p>Закрепите до пяти любимых приложений. Чтобы поменять их местами, удерживайте ОК на пульте. Остальные приложения ждут в последней плитке.</p>
+<button class="peek" data-shot="home"><i data-icon="expand"></i>Главный экран</button>
+<template>На главном экране видны погода, Wi-Fi и громкость. С пульта можно сменить источник сигнала, поставить таймер сна или приглушить подсветку в режиме «Кино».</template>
+</div></article>
+<article class="chapter" id="chapter1" aria-labelledby="name1" hidden>
+<img class="art" src="./art/glass.webp" loading="lazy" alt="">
+<div class="story">
+<div class="counter" aria-hidden="true"><strong>02</strong> / 04</div>
+<h2 id="name1">С бликами<br><span>или без.</span></h2>
+<p>LumeGlass добавляет плиткам прозрачность и блики. Отключите его, и подсветка фона всё равно будет меняться в цвет приложения.</p>
+<button class="peek" data-shot="home-no-glass"><i data-icon="expand"></i>Вид без LumeGlass</button>
+<template>На снимке LumeGlass выключен. В профиле Lite также отключается анимация фона. Balanced сохраняет основные эффекты, а Full добавляет больше света. Линия LumeLine отмечает выбранную плитку.</template>
+</div></article>
+<article class="chapter" id="chapter2" aria-labelledby="name2" hidden>
+<img class="art" src="./art/vpn.webp" loading="lazy" alt="">
+<div class="story">
+<div class="counter" aria-hidden="true"><strong>03</strong> / 04</div>
+<h2 id="name2">VPN одним<br><span>нажатием.</span></h2>
+<p>Подключайтесь к AmneziaVPN с главного экрана. Короткое нажатие на ОК переключает VPN, долгое открывает выбор локации в приложении.</p>
+<button class="peek" data-shot="vpn"><i data-icon="expand"></i>Кнопка VPN</button>
+<template>Установите и настройте AmneziaVPN на телевизоре. Для подключения одной кнопкой включите службу Astralume в специальных возможностях. <a href="https://github.com/Rizem/Astralume/blob/main/docs/GUIDE.md#vpn" target="_blank" rel="noopener">Настроить AmneziaVPN ↗</a></template>
+</div></article>
+<article class="chapter" id="chapter3" aria-labelledby="name3" hidden>
+<img class="art" src="./art/photos.webp" loading="lazy" alt="">
+<div class="story">
+<div class="counter" aria-hidden="true"><strong>04</strong> / 04</div>
+<h2 id="name3">Ваши фото<br><span>на экране.</span></h2>
+<p>Добавьте до 12 фотографий с флешки или компьютера. Для главного экрана и заставки можно выбрать разные снимки.</p>
+<button class="peek" data-shot="gallery"><i data-icon="expand"></i>Галерея на ТВ</button>
+<template>Подойдут JPG, PNG и WebP. Astralume сохраняет на телевизоре копии 1280 × 720. Для встроенных тем можно менять освещение в зависимости от времени суток.</template>
+</div></article>
 </div>
-<figure><img id="shot" src="./screens/home.jpg" loading="lazy" width="1152" height="648" alt="Избранное и управление с пульта"><figcaption>Пример интерфейса Astralume 8.2</figcaption></figure>
-</section>
-<section class="setup" id="setup">
-<div><h2>Установка <em>за три шага</em></h2>
-<p>Android TV, Сбер ТВ и SaluteTV на Android 8.0 и новее с поддержкой сторонних APK. Штатная оболочка сохраняется. Выбор экрана по кнопке Home зависит от прошивки.</p>
-<div class="metrics"><button id="usbInstall" aria-pressed="true">С флешки</button><button id="pcInstall" aria-pressed="false">С Windows</button></div></div>
-<div><ol id="steps"><li>Скачайте APK и скопируйте его на флешку.</li><li>Подключите флешку к ТВ и откройте APK в файловом менеджере.</li><li>Подтвердите установку и запустите Astralume.</li></ol>
-<div class="get"><a id="direct" class="primary" href="https://github.com/Rizem/Astralume/releases/download/v8.2.0/Astralume-TV-8.2.apk"><i data-icon="get"></i><span>Скачать APK · 2,24 МБ</span></a><a href="https://github.com/Rizem/Astralume/blob/main/docs/GUIDE.md#help" target="_blank" rel="noopener">Помощь ↗</a></div>
+<div class="arrows"><button id="chapterPrev" aria-label="Предыдущая возможность"><i data-icon="west"></i></button><button id="chapterNext" aria-label="Следующая возможность"><i data-icon="east"></i></button><span id="chapterStatus" aria-live="polite">01 / 04</span></div>
+<div class="chapters" role="group" aria-label="Выберите возможность">
+<button aria-controls="chapter0" aria-pressed="true"><i data-icon="star"></i>Избранное</button>
+<button aria-controls="chapter1" aria-pressed="false"><i data-icon="layers"></i>LumeGlass</button>
+<button aria-controls="chapter2" aria-pressed="false"><i data-icon="shield"></i>AmneziaVPN</button>
+<button aria-controls="chapter3" aria-pressed="false"><i data-icon="photo"></i>Свои обои</button>
 </div></section>
+<section id="rest" class="wide" aria-label="Интерьер">
+<div class="nightSky"></div>
+<div class="nightClock" aria-hidden="true"><time id="nightTime"></time><span id="nightDate"></span></div>
+<div class="nightText"><h2>Время для тишины.</h2>
+<p>В режиме «Интерьер» на экране остаются часы и погода. Выберите заставку и посмотрите, как меняется свет.</p>
+<button id="oledInfo">Как работает режим OLED <i data-icon="arrow"></i></button></div>
+<div class="nights" role="group" aria-label="Фон для часов">
+<button aria-pressed="true">Горизонт</button><button aria-pressed="false">Горизонт OLED</button><button aria-pressed="false">Орбита</button><button aria-pressed="false">Затмение</button>
+</div>
+</section>
+<section id="setup" class="wide">
+<img class="mark" src="./assets/astralume.svg" alt="" loading="lazy">
+<h2>Установите Astralume</h2>
+<p>Для Android TV, Сбер ТВ и SaluteTV на Android 8.0 и новее с поддержкой сторонних APK. Штатная оболочка останется на ТВ.</p>
+<div class="platforms" role="group" aria-label="Способ установки">
+<button id="usbInstall" aria-pressed="true"><i data-icon="usb"></i>С флешки</button>
+<button id="pcInstall" aria-pressed="false"><i data-icon="pc"></i>С Windows</button></div>
+<ol id="steps" aria-live="polite"><li>Скачайте APK и скопируйте его на флешку.</li><li>Подключите флешку к ТВ и откройте APK в файловом менеджере.</li><li>Подтвердите установку и запустите Astralume.</li></ol>
+<a id="direct" class="primary" href="https://github.com/Rizem/Astralume/releases/download/v8.2.0/Astralume-TV-8.2.apk"><i data-icon="get"></i><span>Скачать APK · 2,24 МБ</span></a>
+<div class="resources"><a href="https://github.com/Rizem/Astralume/blob/main/docs/GUIDE.md" target="_blank" rel="noopener">Инструкция <i data-icon="arrow"></i></a><button id="results">Замеры на Сбер ТВ <i data-icon="arrow"></i></button></div>
+</section>
 </main>
-<footer><span>Демо Astralume 8.2 · Приложения и сервисы показаны для примера</span><button id="about">О проекте <i data-icon="arrow"></i></button></footer>
+<footer><img src="./assets/brand.webp" class="logo" alt="Astralume"><button id="about">О проекте</button><a href="https://github.com/Rizem/Astralume/releases" target="_blank" rel="noopener">Релизы</a><a href="https://github.com/Rizem/Astralume" target="_blank" rel="noopener">GitHub <i data-icon="arrow"></i></a></footer>
 </div>
 <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
 <dialog id="modal"><button aria-label="Закрыть" id="close"><i data-icon="close"></i></button>
@@ -138,13 +163,13 @@
 <button class="outline" id="choose">Выбрать фото</button><p>JPG, PNG или WebP до 20 МБ. Фотография останется в этом окне браузера.</p>
 <button class="primary" id="done">Готово</button>
 </section>
+<section id="galleryView"><h2 id="shotTitle"></h2><img id="shot" width="1152" height="648" alt=""><p id="shotCopy"></p></section>
 <section id="info"><h2>О проекте</h2>
 <p>Astralume заменяет домашний экран телевизора. В избранном помещается до пяти приложений. С пульта можно переключать AmneziaVPN, менять источник сигнала и включать режим «Интерьер».</p>
 <p>Для VPN нужны настроенный клиент и служба специальных возможностей. Работа кнопки Home зависит от прошивки.</p>
-<h3>120 переключений на Сбер ТВ</h3>
-<p>SDX-50U4123B · StarOS · Android 9</p>
-<table><thead><tr><th>Показатель</th><th>8.1</th><th>8.2</th></tr></thead><tbody><tr><td>Кадры с задержкой</td><td>4,51%</td><td>0,60%</td></tr><tr><td>Память, PSS</td><td>93 МиБ</td><td>83 МиБ</td></tr></tbody></table>
-<p>По одному прогону на настроенной сборке каждой версии. Эти цифры относятся к телевизору. Симулятор в браузере показывает только оформление.</p>
+<h3>Как Astralume работает на Сбер ТВ</h3>
+<p>После загрузки плиток мы 120 раз быстро переключили фокус. Из 336 кадров два отобразились с задержкой. После теста процесс занимал 83 МиБ оперативной памяти по PSS.</p>
+<p>Один прогон на настроенной сборке Astralume 8.2. Телевизор Сбер ТВ SDX-50U4123B, 50″, StarOS, Android 9. На других устройствах результаты могут отличаться.</p>
 <a target="_blank" rel="noopener" href="https://github.com/Rizem/Astralume/blob/main/docs/PERFORMANCE.md">Как проводили замеры ↗</a>
-<p class="credit">На основе <a href="https://github.com/Gathin23/cleanyourtv" target="_blank" rel="noopener">CleanYourTV</a> · <a href="./LICENSE" target="_blank" rel="noopener">Лицензия MIT</a>. Логотипы принадлежат их владельцам.</p></section></dialog>
+<p class="credit">На основе <a href="https://github.com/Gathin23/cleanyourtv" target="_blank" rel="noopener">CleanYourTV</a> · <a href="./LICENSE" target="_blank" rel="noopener">Лицензия MIT</a>. Логотипы принадлежат их владельцам. Шрифты <a href="./fonts/Manrope-OFL.txt">Manrope</a> и <a href="./fonts/Onest-OFL.txt">Onest</a> распространяются по лицензии SIL OFL 1.1.</p></section></dialog>
 <div id="notice" role="status"></div></body></html>
