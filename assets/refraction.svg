@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 150" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="ice" x1="0" y1="0" x2="1" y2=".16">
+      <stop stop-color="#74b4ff"/><stop offset=".17" stop-color="#d7f8ff"/>
+      <stop offset=".36" stop-color="#74b4ff"/><stop offset=".47" stop-color="#e4f6ff"/>
+      <stop offset=".57" stop-color="#88acff"/><stop offset=".82" stop-color="#c8b0ff"/>
+      <stop offset="1" stop-color="#7f74db"/>
+    </linearGradient>
+    <linearGradient id="top" x2="0" y2="1">
+      <stop stop-color="#e6f4ff" stop-opacity=".08"/>
+      <stop offset=".56" stop-color="white" stop-opacity=".36"/>
+      <stop offset="1" stop-color="white" stop-opacity=".79"/>
+    </linearGradient>
+    <linearGradient id="base" x2="0" y2="1">
+      <stop stop-color="#3948a3" stop-opacity=".63"/>
+      <stop offset=".5" stop-color="#6989fb" stop-opacity=".27"/>
+      <stop offset=".88" stop-color="#91bbff" stop-opacity=".1"/>
+      <stop offset="1" stop-color="white" stop-opacity=".74"/>
+    </linearGradient>
+    <radialGradient id="glint"><stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#ice)" d="M0 0h600v150H0z"/>
+  <path fill="url(#top)" d="M0 0H600V68Q375 18 158 80Q70 105 0 93Z"/>
+  <path fill="url(#base)" d="M0 93Q70 105 158 80Q375 18 600 68V150H0Z"/>
+  <path fill="none" d="M0 93Q70 105 158 80Q375 18 600 68" stroke="#d0f2ff" stroke-width="2"/>
+  <ellipse fill="url(#glint)" cx="158" cy="80" rx="150" ry="9" transform="rotate(-14 158 80)"/>
+  <ellipse fill="url(#glint)" cx="434" cy="48" rx="58" ry="7"/>
+</svg>
