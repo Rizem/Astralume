@@ -50,7 +50,7 @@ function paint(){
  const hr=new Date().getHours(),time=s.period||(hr<6?4:hr<11?1:hr<17?2:hr<22?3:4);
  set('--speed',lite?'0ms':s.quality==='Full'?'315ms':'220ms');
  document.querySelector('.shell').classList.toggle('interior',idle);pressed($('idle'),idle);pressed($('home'),!idle);
- const title=idle?'Время для<br><em>тишины.</em>':'Свет следует<br><em>за вами.</em>';
+ const title=idle?'Время для<br><em>тишины</em><span class="spark">.</span>':'Свет следует<br><em>за вами</em><span class="spark">.</span>';
  if($('title').innerHTML!==title)$('title').innerHTML=title;
  $('lead').textContent=idle?'Часы и погода на большом экране. Выберите одну из четырёх заставок или своё фото.':'Домашний экран для Android TV, Сбер ТВ и SaluteTV с подсветкой в цвет приложения.';
  $('guide').textContent=idle?'Выбрать заставку':'Выбрать приложение';$('styleTitle').textContent=idle?'Заставки':'Оформление';
