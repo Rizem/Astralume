@@ -107,7 +107,7 @@ body:not(.expanded) #screen{border-radius:3px}
 .foot{background:linear-gradient(120deg,#141921 18%,#7b8190 38%,#b9c0d3 51%,#3f4149 66%,#090b13);clip-path:polygon(68% 0,100% 0,34% 100%,0 100%)}
 body:not(.expanded) .pilot button{border:1px solid #8d9dbc;border-radius:99px;width:2.5em;height:2.5em;background:#050b1cde;display:flex;align-items:center}
 body:not(.expanded) .pilot :is(#full,#remoteToggle){
- font-size:1em;border:1px solid #50628a;background:#060c21e8
+ font-size:1em;width:2.5em;height:2.5em;border:1px solid #50628a;background:#060c21e8
 }
 body:not(.expanded) .pilot :is(#full,#remoteToggle):hover{background:#192d55;border-color:#d6e8ff}
 body:not(.expanded) .pilot #remoteToggle{width:auto;padding:.3em 1em;border-color:#5d6c8a}
