@@ -1,5 +1,7 @@
 # Настройка Astralume TV 8.2
 
+[Руководство на сайте](https://rizem.github.io/Astralume/installation/) · [English setup guide](https://rizem.github.io/Astralume/en/installation/) · [Home and rollback](https://rizem.github.io/Astralume/en/staros/)
+
 [На главную](../README.md) · [Скачать выпуск](https://github.com/Rizem/Astralume/releases/tag/v8.2.0)
 
 [Установка](#setup) · [Сопряжение](#pair) · [Фото](#photos) · [VPN](#vpn) · [Помощь](#help) · [Удаление](#restore)

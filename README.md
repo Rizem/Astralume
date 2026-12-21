@@ -2,9 +2,11 @@
   <img src="docs/Banner.svg" width="540" alt="Astralume">
 </p>
 
-# Astralume TV
+# Astralume TV — лаунчер для Android TV и Сбер ТВ
 
-**Домашний экран для Android TV, Сбер ТВ и SaluteTV.** Выберите приложение с пульта, и подсветка обоев сменит цвет вслед за плиткой. На том же экране можно переключить AmneziaVPN, настроить звук или запустить часы с тёмным фоном для OLED.
+[English](README.en.md) · [Сбер ТВ и StarOS](https://rizem.github.io/Astralume/sber-tv/) · [Настройка «Домой»](https://rizem.github.io/Astralume/staros/) · [Частые вопросы](https://rizem.github.io/Astralume/faq/)
+
+**Альтернативный домашний экран для Сбер ТВ со StarOS, SaluteTV и Android TV.** Выберите приложение с пульта, и подсветка обоев сменит цвет вслед за плиткой. На том же экране можно переключить AmneziaVPN, настроить звук или запустить часы с тёмным фоном для OLED.
 
 **Android 8.0+** · Интерфейс на русском · Версия 8.2
 
