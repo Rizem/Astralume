@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Установка Astralume на Android TV</title>
+<meta name="description" content="Скачайте APK на флешку или установите Astralume с Windows 10/11. Как сверить файл, подключить ТВ по коду и обновить приложение.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rizem.github.io/Astralume/installation/">
+<link rel="alternate" hreflang="ru" href="https://rizem.github.io/Astralume/installation/">
+<link rel="alternate" hreflang="en" href="https://rizem.github.io/Astralume/en/installation/">
+<link rel="alternate" hreflang="x-default" href="https://rizem.github.io/Astralume/installation/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Astralume TV">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://rizem.github.io/Astralume/installation/">
+<meta property="og:title" content="Установка Astralume на Android TV">
+<meta property="og:description" content="Скачайте APK на флешку или установите Astralume с Windows 10/11. Как сверить файл, подключить ТВ по коду и обновить приложение.">
+<meta property="og:image" content="https://rizem.github.io/Astralume/screens/home.jpg">
+<meta property="og:image:alt" content="Astralume TV · Astra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Установка Astralume на Android TV">
+<meta name="twitter:description" content="Скачайте APK на флешку или установите Astralume с Windows 10/11. Как сверить файл, подключить ТВ по коду и обновить приложение.">
+<meta name="twitter:image" content="https://rizem.github.io/Astralume/screens/home.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Установка Astralume на Android TV","url":"https://rizem.github.io/Astralume/installation/","description":"Скачайте APK на флешку или установите Astralume с Windows 10/11. Как сверить файл, подключить ТВ по коду и обновить приложение.","inLanguage":"ru","about":{"@type":"SoftwareApplication","@id":"https://rizem.github.io/Astralume/#app","name":"Astralume TV","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 8.0+","softwareVersion":"8.2","inLanguage":"ru","url":"https://rizem.github.io/Astralume/","screenshot":"https://rizem.github.io/Astralume/screens/home.jpg","downloadUrl":"https://github.com/Rizem/Astralume/releases/download/v8.2.0/Astralume-TV-8.2.apk","isAccessibleForFree":true,"license":"https://github.com/Rizem/Astralume/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://rizem.github.io/Astralume/","position":1,"name":"Astralume TV"},{"@type":"ListItem","item":"https://rizem.github.io/Astralume/installation/","position":2,"name":"Установка Astralume на Android TV"}]}}</script>
+<link rel="icon" href="/Astralume/assets/astralume.svg"><link rel="stylesheet" href="/Astralume/guide.css"></head>
+<body><header><a href="https://rizem.github.io/Astralume/"><img src="/Astralume/assets/brand.webp" alt="Astralume TV" width="166"></a><a href="https://rizem.github.io/Astralume/">Демо</a><a href="https://rizem.github.io/Astralume/en/installation/" lang="en">English</a></header>
+<main><article><small>ASTRALUME TV　 /　 8.2</small><h1>Установка Astralume на Android TV</h1><p class="intro">Скачайте APK на флешку или установите Astralume с Windows 10/11. Как сверить файл, подключить ТВ по коду и обновить приложение.</p>
+
+<h2>С флешки</h2>
+<p>1. Скачайте <a href="https://github.com/Rizem/Astralume/releases/download/v8.2.0/Astralume-TV-8.2.apk">Astralume-TV-8.2.apk</a> и скопируйте на флешку. Для установки нужен Android 8.0 или новее.</p>
+<p>2. Откройте APK в файловом менеджере ТВ. Если появится запрос, разрешите этому приложению установку из сторонних источников.</p>
+<p>3. Подтвердите установку, откройте Astralume и отзовите временное разрешение.</p>
+<h2>С Windows 10 или 11</h2>
+<p>1. Распакуйте <a href="https://github.com/Rizem/Astralume/releases/download/v8.2.0/Astralume-Windows-8.2.zip">Windows-архив</a> целиком. Подключите ПК и ТВ к одной доверенной сети. Включите отладку по сети на ТВ.</p>
+<p>2. Запустите Install.cmd. Если ADB отсутствует, установщик предложит загрузить его у Google. Укажите IP телевизора и подтвердите подключение на экране ТВ.</p>
+<p>3. Если телевизор требует код, вместо IP введите латинскую P. Введите адрес с портом сопряжения и код с ТВ. Затем вернитесь на основной экран беспроводной отладки и введите адрес с портом подключения. Порты могут отличаться.</p>
+<p>4. Отключите отладку после настройки. Установщик сохраняет текущий выбор домашнего экрана. <a href="https://rizem.github.io/Astralume/staros/">Настроить «Домой»</a>.</p>
+<h2>Проверка и обновление</h2>
+<p>В PowerShell в папке загрузки выполните команду ниже. Сравните результат с <a href="https://github.com/Rizem/Astralume/releases/download/v8.2.0/SHA256SUMS.txt">SHA256SUMS.txt</a>. При несовпадении не устанавливайте файл.</p>
+<pre><code>Get-FileHash .\Astralume-TV-8.2.apk -Algorithm SHA256</code></pre>
+<p>Установите обновление поверх прежней версии из того же источника. Если Android сообщает о другой подписи, сначала проверьте источник. Удаление стирает настройки и локальные копии фото.</p>
+</article><nav aria-label="Руководство"><a href="https://rizem.github.io/Astralume/sber-tv/">Сбер ТВ</a>
+<a aria-current="page" href="https://rizem.github.io/Astralume/installation/">Установка</a>
+<a href="https://rizem.github.io/Astralume/staros/">Кнопка «Домой»</a>
+<a href="https://rizem.github.io/Astralume/compatibility/">Совместимость</a>
+<a href="https://rizem.github.io/Astralume/features/">Возможности</a>
+<a href="https://rizem.github.io/Astralume/comparison/">Сравнение</a>
+<a href="https://rizem.github.io/Astralume/faq/">Вопросы и ответы</a>
+<a href="https://rizem.github.io/Astralume/changelog/">Версии и замеры</a></nav></main>
+<footer><a href="https://github.com/Rizem/Astralume/releases/tag/v8.2.0">Скачать 8.2</a>　·　<a href="https://github.com/Rizem/Astralume">GitHub</a>　·　<a href="https://rizem.github.io/Astralume/">Главная</a></footer></body></html>

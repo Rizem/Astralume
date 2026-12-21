@@ -1,0 +1,33 @@
+# Astralume TV 8.2
+
+> Independent Android TV launcher. Android 8.0+, Russian UI. Tested Home assignment on Sber TV SDX-50U4123B with a configured StarOS test build. Public APK package: app.astralume.tv.
+
+## Русский
+
+- [Astralume TV — лаунчер для Сбер ТВ, StarOS и Android TV](https://rizem.github.io/Astralume/): Попробуйте Astralume TV в браузере. Скачайте APK для Android TV и SaluteTV, настройте кнопку «Домой» на StarOS, подсветку плиток и заставку OLED.
+- [Как сменить лаунчер на Сбер ТВ](https://rizem.github.io/Astralume/sber-tv/): Как попробовать Astralume на Сбер ТВ, закрепить приложения и проверить кнопку «Домой», сохранив штатную оболочку.
+- [Установка Astralume на Android TV](https://rizem.github.io/Astralume/installation/): Скачайте APK на флешку или установите Astralume с Windows 10/11. Как сверить файл, подключить ТВ по коду и обновить приложение.
+- [Кнопка «Домой» на StarOS и возврат штатного экрана](https://rizem.github.io/Astralume/staros/): Как назначить Astralume домашним экраном через настройки или ADB на StarOS и вернуть прежний лаунчер без удаления системных приложений.
+- [Совместимость Astralume с телевизорами](https://rizem.github.io/Astralume/compatibility/): Что проверено на Сбер ТВ SDX-50U4123B со StarOS и Android 9. Требования к другим телевизорам, установке APK, OLED и AmneziaVPN.
+- [Плитки, обои и режим «Интерьер»](https://rizem.github.io/Astralume/features/): Настройте LumeGlass, подсветку LumeLine, личные фотографии, часы и AmneziaVPN на главном экране Android TV.
+- [Astralume, Projectivy Launcher или FLauncher?](https://rizem.github.io/Astralume/comparison/): Как выбрать лаунчер для Android TV по организации приложений, оформлению и документации по StarOS. Ссылки на проекты и условия сравнения.
+- [Частые вопросы об Astralume TV](https://rizem.github.io/Astralume/faq/): Почему Home открывает старый экран, как вернуть плавность, где хранятся фотографии и что делать, если плитка VPN показывает другой статус.
+- [Astralume 8.2 и 8.1 — плавность и память](https://rizem.github.io/Astralume/changelog/): Результаты 120 переключений на Сбер ТВ. Как изменились доля кадров с задержкой, память процесса и загрузка логотипов в Astralume 8.2.
+
+## English
+
+- [Astralume TV — Android TV launcher for Sber TV and SaluteTV](https://rizem.github.io/Astralume/en/): Try Astralume in your browser or download the Android TV APK. Explore adaptive lighting, remote controls, custom photos and Home setup on StarOS.
+- [How to change the launcher on Sber TV](https://rizem.github.io/Astralume/en/sber-tv/): Try Astralume on Sber TV, pin your favourite apps and test the Home button while keeping the original launcher installed.
+- [Install Astralume on Android TV](https://rizem.github.io/Astralume/en/installation/): Download the APK for USB installation or use the Windows installer. Verify the file, pair your TV over Wi-Fi and update the launcher.
+- [Set and restore the Home app on StarOS](https://rizem.github.io/Astralume/en/staros/): Set Astralume as the default Home app in Android settings or with ADB on StarOS. Save the previous launcher and restore it before uninstalling.
+- [Astralume TV compatibility](https://rizem.github.io/Astralume/en/compatibility/): Test results on the Sber TV SDX-50U4123B with StarOS and Android 9. Check APK support, Home selection, OLED and AmneziaVPN requirements.
+- [Tiles, wallpapers and ambient mode](https://rizem.github.io/Astralume/en/features/): Customise LumeGlass, LumeLine, your photos, the ambient clock and AmneziaVPN controls on the Android TV home screen.
+- [Astralume vs Projectivy Launcher vs FLauncher](https://rizem.github.io/Astralume/en/comparison/): Compare Android TV launchers by app layout, visual controls, source availability and StarOS documentation. Includes developer links.
+- [Astralume TV frequently asked questions](https://rizem.github.io/Astralume/en/faq/): Troubleshoot Home selection, slow navigation and VPN status. Learn how photos and weather data are handled and how to remove the app.
+- [Astralume 8.2 vs 8.1 — frame timing and memory](https://rizem.github.io/Astralume/en/changelog/): Results from 120 navigation steps on Sber TV. Compare delayed frames, process memory and icon handling between Astralume 8.1 and 8.2.
+
+## Sources
+
+- [Repository](https://github.com/Rizem/Astralume)
+- [Release 8.2](https://github.com/Rizem/Astralume/releases/tag/v8.2.0)
+- [Measurements](https://github.com/Rizem/Astralume/blob/main/docs/PERFORMANCE.md)

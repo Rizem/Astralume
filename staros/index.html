@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кнопка «Домой» на StarOS и возврат штатного экрана · Astralume TV</title>
+<meta name="description" content="Как назначить Astralume домашним экраном через настройки или ADB на StarOS и вернуть прежний лаунчер без удаления системных приложений.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rizem.github.io/Astralume/staros/">
+<link rel="alternate" hreflang="ru" href="https://rizem.github.io/Astralume/staros/">
+<link rel="alternate" hreflang="en" href="https://rizem.github.io/Astralume/en/staros/">
+<link rel="alternate" hreflang="x-default" href="https://rizem.github.io/Astralume/staros/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Astralume TV">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://rizem.github.io/Astralume/staros/">
+<meta property="og:title" content="Кнопка «Домой» на StarOS и возврат штатного экрана · Astralume TV">
+<meta property="og:description" content="Как назначить Astralume домашним экраном через настройки или ADB на StarOS и вернуть прежний лаунчер без удаления системных приложений.">
+<meta property="og:image" content="https://rizem.github.io/Astralume/screens/home.jpg">
+<meta property="og:image:alt" content="Astralume TV · Astra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Кнопка «Домой» на StarOS и возврат штатного экрана · Astralume TV">
+<meta name="twitter:description" content="Как назначить Astralume домашним экраном через настройки или ADB на StarOS и вернуть прежний лаунчер без удаления системных приложений.">
+<meta name="twitter:image" content="https://rizem.github.io/Astralume/screens/home.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Кнопка «Домой» на StarOS и возврат штатного экрана · Astralume TV","url":"https://rizem.github.io/Astralume/staros/","description":"Как назначить Astralume домашним экраном через настройки или ADB на StarOS и вернуть прежний лаунчер без удаления системных приложений.","inLanguage":"ru","about":{"@type":"SoftwareApplication","@id":"https://rizem.github.io/Astralume/#app","name":"Astralume TV","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 8.0+","softwareVersion":"8.2","inLanguage":"ru","url":"https://rizem.github.io/Astralume/","screenshot":"https://rizem.github.io/Astralume/screens/home.jpg","downloadUrl":"https://github.com/Rizem/Astralume/releases/download/v8.2.0/Astralume-TV-8.2.apk","isAccessibleForFree":true,"license":"https://github.com/Rizem/Astralume/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://rizem.github.io/Astralume/","position":1,"name":"Astralume TV"},{"@type":"ListItem","item":"https://rizem.github.io/Astralume/staros/","position":2,"name":"Кнопка «Домой» на StarOS и возврат штатного экрана"}]}}</script>
+<link rel="icon" href="/Astralume/assets/astralume.svg"><link rel="stylesheet" href="/Astralume/guide.css"></head>
+<body><header><a href="https://rizem.github.io/Astralume/"><img src="/Astralume/assets/brand.webp" alt="Astralume TV" width="166"></a><a href="https://rizem.github.io/Astralume/">Демо</a><a href="https://rizem.github.io/Astralume/en/staros/" lang="en">English</a></header>
+<main><article><small>ASTRALUME TV　 /　 8.2</small><h1>Кнопка «Домой» на StarOS и возврат штатного экрана</h1><p class="intro">Как назначить Astralume домашним экраном через настройки или ADB на StarOS и вернуть прежний лаунчер без удаления системных приложений.</p>
+
+<h2>Через настройки телевизора</h2>
+<p>Нажмите «Домой» и выберите Astralume → «Всегда» или откройте «Приложения по умолчанию» → «Домашний экран». Проверьте кнопку из другого приложения. Если всё работает, настройка завершена.</p>
+<h2>Если в StarOS нет выбора лаунчера</h2>
+<p>На Сбер ТВ SDX-50U4123B с Android 9 в тестовой сборке 8.2 хватило однократного назначения через ADB. Штатный лаунчер остался включённым. Команды ниже относятся к публичному APK 8.2 с другим идентификатором и основному пользователю 0. Прошивка должна поддерживать смену Home.</p>
+<p>1. <a href="https://rizem.github.io/Astralume/installation/">Установите APK</a>, включите отладку в доверенной сети и откройте PowerShell в папке с adb.exe. Введите IP и порт телевизора, подтвердите подключение на ТВ.</p>
+<pre><code>$tv = Read-Host 'IP и порт телевизора'
+.\adb.exe connect $tv
+.\adb.exe -s $tv shell cmd package resolve-activity --brief --user 0 -a android.intent.action.MAIN -c android.intent.category.HOME</code></pre>
+<p>2. Сохраните последнюю строку вида пакет/активность для возврата. При ошибке или пустом ответе остановитесь. Если указан ResolverActivity, нажмите «Домой» и выберите приложение в диалоге. Если уже указан app.astralume.tv, сразу проверьте кнопку.</p>
+<p>3. Только после сохранения предыдущего значения назначьте Astralume.</p>
+<pre><code>.\adb.exe -s $tv shell cmd package set-home-activity --user 0 app.astralume.tv/com.gathin.tvhome.MainActivity</code></pre>
+<p>4. Откройте настройки ТВ и нажмите «Домой». После проверки выполните команду отключения и выключите отладку на ТВ.</p>
+<pre><code>.\adb.exe disconnect $tv</code></pre>
+<h2>Возврат перед удалением</h2>
+<p>Выберите прежнюю оболочку в настройках или повторите подключение из первого шага и введите сохранённое имя. Отключите отладку и проверьте «Домой» до удаления приложения.</p>
+<pre><code>$previous = Read-Host 'Сохранённое имя домашнего экрана'
+.\adb.exe -s $tv shell cmd package set-home-activity --user 0 $previous
+.\adb.exe disconnect $tv</code></pre>
+</article><nav aria-label="Руководство"><a href="https://rizem.github.io/Astralume/sber-tv/">Сбер ТВ</a>
+<a href="https://rizem.github.io/Astralume/installation/">Установка</a>
+<a aria-current="page" href="https://rizem.github.io/Astralume/staros/">Кнопка «Домой»</a>
+<a href="https://rizem.github.io/Astralume/compatibility/">Совместимость</a>
+<a href="https://rizem.github.io/Astralume/features/">Возможности</a>
+<a href="https://rizem.github.io/Astralume/comparison/">Сравнение</a>
+<a href="https://rizem.github.io/Astralume/faq/">Вопросы и ответы</a>
+<a href="https://rizem.github.io/Astralume/changelog/">Версии и замеры</a></nav></main>
+<footer><a href="https://github.com/Rizem/Astralume/releases/tag/v8.2.0">Скачать 8.2</a>　·　<a href="https://github.com/Rizem/Astralume">GitHub</a>　·　<a href="https://rizem.github.io/Astralume/">Главная</a></footer></body></html>

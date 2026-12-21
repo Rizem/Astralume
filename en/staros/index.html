@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set and restore the Home app on StarOS · Astralume TV</title>
+<meta name="description" content="Set Astralume as the default Home app in Android settings or with ADB on StarOS. Save the previous launcher and restore it before uninstalling.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://rizem.github.io/Astralume/en/staros/">
+<link rel="alternate" hreflang="ru" href="https://rizem.github.io/Astralume/staros/">
+<link rel="alternate" hreflang="en" href="https://rizem.github.io/Astralume/en/staros/">
+<link rel="alternate" hreflang="x-default" href="https://rizem.github.io/Astralume/staros/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Astralume TV">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://rizem.github.io/Astralume/en/staros/">
+<meta property="og:title" content="Set and restore the Home app on StarOS · Astralume TV">
+<meta property="og:description" content="Set Astralume as the default Home app in Android settings or with ADB on StarOS. Save the previous launcher and restore it before uninstalling.">
+<meta property="og:image" content="https://rizem.github.io/Astralume/screens/home.jpg">
+<meta property="og:image:alt" content="Astralume TV · Astra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Set and restore the Home app on StarOS · Astralume TV">
+<meta name="twitter:description" content="Set Astralume as the default Home app in Android settings or with ADB on StarOS. Save the previous launcher and restore it before uninstalling.">
+<meta name="twitter:image" content="https://rizem.github.io/Astralume/screens/home.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Set and restore the Home app on StarOS · Astralume TV","url":"https://rizem.github.io/Astralume/en/staros/","description":"Set Astralume as the default Home app in Android settings or with ADB on StarOS. Save the previous launcher and restore it before uninstalling.","inLanguage":"en","about":{"@type":"SoftwareApplication","@id":"https://rizem.github.io/Astralume/#app","name":"Astralume TV","applicationCategory":"UtilitiesApplication","operatingSystem":"Android 8.0+","softwareVersion":"8.2","inLanguage":"ru","url":"https://rizem.github.io/Astralume/","screenshot":"https://rizem.github.io/Astralume/screens/home.jpg","downloadUrl":"https://github.com/Rizem/Astralume/releases/download/v8.2.0/Astralume-TV-8.2.apk","isAccessibleForFree":true,"license":"https://github.com/Rizem/Astralume/blob/main/LICENSE","offers":{"@type":"Offer","price":"0","priceCurrency":"RUB"}},"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://rizem.github.io/Astralume/en/","position":1,"name":"Astralume TV"},{"@type":"ListItem","item":"https://rizem.github.io/Astralume/en/staros/","position":2,"name":"Set and restore the Home app on StarOS"}]}}</script>
+<link rel="icon" href="/Astralume/assets/astralume.svg"><link rel="stylesheet" href="/Astralume/guide.css"></head>
+<body><header><a href="https://rizem.github.io/Astralume/en/"><img src="/Astralume/assets/brand.webp" alt="Astralume TV" width="166"></a><a href="https://rizem.github.io/Astralume/">Demo · RU</a><a href="https://rizem.github.io/Astralume/staros/" lang="ru">Русский</a></header>
+<main><article><small>ASTRALUME TV　 /　 8.2</small><h1>Set and restore the Home app on StarOS</h1><p class="intro">Set Astralume as the default Home app in Android settings or with ADB on StarOS. Save the previous launcher and restore it before uninstalling.</p>
+
+<h2>Use Android settings first</h2>
+<p>Press Home and select Astralume → Always. Alternatively open Default apps → Home app. Test from another app. If Home opens Astralume, you are done.</p>
+<h2>When StarOS hides the launcher setting</h2>
+<p>A single ADB assignment worked on a Sber TV SDX-50U4123B running Android 9 with a test build of 8.2. The stock launcher stayed enabled. The commands below target the public 8.2 APK with a different package ID and primary user 0. Firmware support varies.</p>
+<p>1. <a href="https://rizem.github.io/Astralume/en/installation/">Install the APK</a>, enable debugging on a trusted network and open PowerShell in the folder containing adb.exe. Enter the TV IP and port and accept the connection on the TV.</p>
+<pre><code>$tv = Read-Host 'TV IP and port'
+.\adb.exe connect $tv
+.\adb.exe -s $tv shell cmd package resolve-activity --brief --user 0 -a android.intent.action.MAIN -c android.intent.category.HOME</code></pre>
+<p>2. Save the final package/activity line for rollback. Stop on errors or missing output. For ResolverActivity, press Home to use the system chooser. If you see app.astralume.tv, skip to testing.</p>
+<p>3. Only after recording the previous component, assign Astralume.</p>
+<pre><code>.\adb.exe -s $tv shell cmd package set-home-activity --user 0 app.astralume.tv/com.gathin.tvhome.MainActivity</code></pre>
+<p>4. Open TV settings and press Home. After testing, disconnect and turn debugging off on the TV.</p>
+<pre><code>.\adb.exe disconnect $tv</code></pre>
+<h2>Restore before uninstalling</h2>
+<p>Choose your previous Home app in settings or reconnect as in step one and enter the saved component below. Turn off debugging and test Home before removing Astralume.</p>
+<pre><code>$previous = Read-Host 'Saved Home component'
+.\adb.exe -s $tv shell cmd package set-home-activity --user 0 $previous
+.\adb.exe disconnect $tv</code></pre>
+</article><nav aria-label="Guides"><a href="https://rizem.github.io/Astralume/en/sber-tv/">Sber TV</a>
+<a href="https://rizem.github.io/Astralume/en/installation/">Installation</a>
+<a aria-current="page" href="https://rizem.github.io/Astralume/en/staros/">Home button</a>
+<a href="https://rizem.github.io/Astralume/en/compatibility/">Compatibility</a>
+<a href="https://rizem.github.io/Astralume/en/features/">Features</a>
+<a href="https://rizem.github.io/Astralume/en/comparison/">Comparison</a>
+<a href="https://rizem.github.io/Astralume/en/faq/">FAQ</a>
+<a href="https://rizem.github.io/Astralume/en/changelog/">Release notes</a></nav></main>
+<footer><a href="https://github.com/Rizem/Astralume/releases/tag/v8.2.0">Download 8.2</a>　·　<a href="https://github.com/Rizem/Astralume">GitHub</a>　·　<a href="https://rizem.github.io/Astralume/en/">Overview</a></footer></body></html>
